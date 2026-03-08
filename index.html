@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Центр підтримки Adaptive Tech</title>
+    <script src="js/adaptivecards.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        /* Стиль навігації */
+        nav {
+            background: #0078d4;
+            width: 100%;
+            padding: 10px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav button {
+            background: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #0078d4;
+            transition: 0.3s;
+        }
+        nav button:hover { background: #e1dfdd; }
+
+        #card-container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            margin-top: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <button onclick="loadPage('home.json')">Головна</button>
+    <button onclick="loadPage('ticket_form.json')">Створити заявку</button>
+    <button onclick="loadPage('ticket_status.json')">Статус заявки</button>
+</nav>
+
+<div id="card-container">Завантаження...</div>
+
+<script>
+    // Функція рендерингу
+    function renderCard(cardPayload) {
+        if (typeof AdaptiveCards === 'undefined') {
+            console.error("SDK не знайдено");
+            return;
+        }
+
+        const adaptiveCard = new AdaptiveCards.AdaptiveCard();
+        adaptiveCard.hostConfig = new AdaptiveCards.HostConfig({
+            fontFamily: "Segoe UI, sans-serif",
+            containerStyles: {
+                default: { backgroundColor: "#ffffff" }
+            }
+        });
+
+        // Обробка кнопок всередині карток
+        adaptiveCard.onExecuteAction = function(action) {
+            if (action instanceof AdaptiveCards.SubmitAction) {
+                if (action.data.formType === "ticket_creation") {
+                    alert("Заявка від " + action.data.fullName + " створена!");
+                    loadPage('ticket_status.json'); // Авто-перехід після створення
+                } else {
+                    alert("Дія: " + JSON.stringify(action.data));
+                }
+            }
+        };
+
+        adaptiveCard.parse(cardPayload);
+        const renderedCard = adaptiveCard.render();
+        const container = document.getElementById('card-container');
+        container.innerHTML = '';
+        container.appendChild(renderedCard);
+    }
+
+    // Функція завантаження JSON файлів
+    async function loadPage(fileName) {
+        try {
+            const response = await fetch(`data/${fileName}`);
+            const data = await response.json();
+            renderCard(data);
+        } catch (error) {
+            console.error("Помилка завантаження файлу:", error);
+            document.getElementById('card-container').innerHTML = "Помилка завантаження " + fileName;
+        }
+    }
+
+    // При завантаженні сайту відкриваємо головну
+    window.onload = () => loadPage('home.json');
+</script>
+
+</body>
+</html>
