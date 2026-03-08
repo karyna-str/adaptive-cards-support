@@ -1,0 +1,54 @@
+{
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Image",
+      "url": "https://img.icons8.com/fluency/96/customer-support.png",
+      "size": "Small",
+      "horizontalAlignment": "Center"
+    },
+    {
+      "type": "TextBlock",
+      "text": "Центр підтримки Adaptive Tech",
+      "weight": "Bolder",
+      "size": "ExtraLarge",
+      "horizontalAlignment": "Center",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Популярні питання:",
+      "weight": "Bolder",
+      "spacing": "Medium"
+    },
+    {
+      "type": "ColumnSet",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            { "type": "TextBlock", "text": "• Як скинути пароль?", "wrap": true },
+            { "type": "TextBlock", "text": "• Налаштування VPN", "wrap": true }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            { "type": "TextBlock", "text": "• Доступ до пошти", "wrap": true },
+            { "type": "TextBlock", "text": "• Заміна обладнання", "wrap": true }
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "Читати документацію",
+      "url": "https://example.com/docs"
+    }
+  ]
+}

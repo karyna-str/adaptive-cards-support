@@ -1,0 +1,41 @@
+{
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "style": "warning",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "Статус: В обробці",
+          "weight": "Bolder",
+          "size": "Medium",
+          "color": "Attention"
+        }
+      ],
+      "bleed": true
+    },
+    {
+      "type": "Container",
+      "spacing": "Medium",
+      "items": [
+        {
+          "type": "FactSet",
+          "facts": [
+            { "title": "Номер квитка:", "value": "INC-88321" },
+            { "title": "Дата:", "value": "24.02.2026" },
+            { "title": "Відповідальний:", "value": "інженер Олексій К." }
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Додати коментар",
+      "data": { "action": "add_comment" }
+    }
+  ]
+}

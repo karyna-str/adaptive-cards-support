@@ -1,0 +1,60 @@
+{
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "Створення нової заявки",
+      "weight": "Bolder",
+      "size": "Large"
+    },
+    {
+      "type": "Input.Text",
+      "id": "fullName",
+      "label": "ПІБ",
+      "isRequired": true,
+      "errorMessage": "Будь ласка, введіть ваше повне ім'я",
+      "placeholder": "Іванов Іван"
+    },
+    {
+      "type": "Input.Text",
+      "id": "subject",
+      "label": "Тема проблеми",
+      "isRequired": true,
+      "errorMessage": "Опишіть тему проблеми",
+      "placeholder": "Наприклад: Не працює принтер"
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "category",
+      "label": "Категорія",
+      "placeholder": "Оберіть категорію",
+      "choices": [
+        { "title": "Software", "value": "soft" },
+        { "title": "Hardware", "value": "hard" },
+        { "title": "Network", "value": "net" }
+      ],
+      "isRequired": true,
+      "errorMessage": "Виберіть категорію"
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "priority",
+      "label": "Пріоритет",
+      "style": "expanded",
+      "value": "Medium",
+      "choices": [
+        { "title": "Низький", "value": "Low" },
+        { "title": "Середній", "value": "Medium" },
+        { "title": "Високий", "value": "High" }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Створити заявку",
+      "data": { "formType": "ticket_creation" }
+    }
+  ]
+}
