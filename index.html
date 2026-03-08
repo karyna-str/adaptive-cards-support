@@ -95,7 +95,7 @@
     // Функція завантаження JSON файлів
     async function loadPage(fileName) {
         try {
-            const response = await fetch(`data/${fileName}`);
+            const response = await fetch(`my_adaptive_site/data/${fileName}`);
             const data = await response.json();
             renderCard(data);
         } catch (error) {
